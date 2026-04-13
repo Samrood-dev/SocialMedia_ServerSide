@@ -26,6 +26,7 @@ export const updatePost = async (req, res) => {
 export const addPost = async (req, res) => {
     try {
         let { userId, desc } = req.body
+        console.log("🚀 ~ addPost ~ req.file:", req.file)
         if (req.file) {
             var result = await cloudinary.uploader.upload(req.file.path)
             var { secure_url, public_id } = result
